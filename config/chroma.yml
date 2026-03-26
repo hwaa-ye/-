@@ -1,0 +1,52 @@
+# 原有配置（保持不变）
+collection_name: agent
+persist_directory: rag/chroma_db
+k: 3
+data_path: data
+md5_hex_store: md5.text
+allow_knowledge_file_type: ["txt", "pdf"]
+chunk_size: 200
+chunk_overlap: 20
+separators: ["\n\n", "\n", ".", "!", "?", "。", "！", "？", " ", ""]
+
+# ===== 新增：多路召回配置 =====
+retrieval:
+  # 检索策略：hybrid(混合)/vector(仅向量)/bm25(仅关键词)
+  strategy: "hybrid"
+  
+  # 各路的检索数量
+  vector_k: 10      # 向量检索取前10
+  bm25_k: 8         # BM25检索取前8
+  final_k: 5        # 最终返回前5
+  min_vector_relevance: 0.35
+  
+  # 各路权重（用于RRF融合）
+  weights:
+    vector: 0.5
+    bm25: 0.3
+
+# ===== 新增：重排序配置 =====
+rerank:
+  enabled: false
+  model: "BAAI/bge-reranker-base"  # 重排序模型
+  top_n: 5                         # 重排序后取前5
+  batch_size: 32                   # 批处理大小
+
+# ===== 新增：评测集配置 =====
+evaluation:
+  test_set_path: "data/eval/test_questions.json"  # 50条测试集路径
+  metrics:
+    - "recall@5"      # 前5召回率
+    - "accuracy"      # 答案准确率
+    - "latency"       # 响应时间
+
+# ===== 新增：日志和调试配置 =====
+debug:
+  log_retrieval: true      # 打印检索过程
+  save_intermediate: false  # 保存中间结果
+
+context_compress:
+  enabled: true
+  per_doc_sentences: 2
+  max_total_chars: 1200
+  max_sentence_chars: 180

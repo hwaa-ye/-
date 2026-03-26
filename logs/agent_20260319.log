@@ -1,0 +1,82 @@
+2026-03-19 12:09:20,578 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 12:09:20,605 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有1条消息。
+2026-03-19 12:09:20,605 - agent - DEBUG - middleware.py:42 - [log_before_model]HumanMessage | 给我生成我的使用报告
+2026-03-19 12:09:23,870 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：get_user_id
+2026-03-19 12:09:23,871 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{}
+2026-03-19 12:09:23,872 - agent - INFO - middleware.py:24 - [tool monitor]工具get_user_id调用成功
+2026-03-19 12:09:23,872 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有3条消息。
+2026-03-19 12:09:23,872 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | 1003
+2026-03-19 12:09:24,752 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：get_current_month
+2026-03-19 12:09:24,752 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{}
+2026-03-19 12:09:24,753 - agent - INFO - middleware.py:24 - [tool monitor]工具get_current_month调用成功
+2026-03-19 12:09:24,754 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有5条消息。
+2026-03-19 12:09:24,754 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | 2025-05
+2026-03-19 12:09:27,740 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：fill_context_for_report
+2026-03-19 12:09:27,740 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{}
+2026-03-19 12:09:27,741 - agent - INFO - middleware.py:24 - [tool monitor]工具fill_context_for_report调用成功
+2026-03-19 12:09:27,742 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有7条消息。
+2026-03-19 12:09:27,742 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | fill_context_for_report已调用
+2026-03-19 12:09:30,058 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：fetch_external_data
+2026-03-19 12:09:30,058 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{'user_id': '1003', 'month': '2025-05'}
+2026-03-19 12:09:30,061 - agent - INFO - middleware.py:24 - [tool monitor]工具fetch_external_data调用成功
+2026-03-19 12:09:30,062 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有9条消息。
+2026-03-19 12:09:30,062 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | {"特征": "90㎡ | 1狗 | 短毛地毯", "效率": "毛发清理:94%\\n地毯增压使用:18次/月", "耗材": "胶刷寿命:剩余40天\\n尘盒清理:每2天", "对比": "毛发处理效率前8%"}
+2026-03-19 12:09:31,777 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：rag_summarize
+2026-03-19 12:09:31,777 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{'query': '宠物家庭扫地机器人保养建议'}
+2026-03-19 12:09:57,070 - agent - INFO - middleware.py:24 - [tool monitor]工具rag_summarize调用成功
+2026-03-19 12:09:57,072 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有11条消息。
+2026-03-19 12:09:57,072 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | 定期清理滚刷和边刷，防止宠物毛发缠绕；及时清空尘盒并清洗滤网，避免异味和堵塞；检查传感器是否被毛发遮挡，确保正常避障；建议每周至少维护一次，以维持吸力和运行效率。
+2026-03-19 12:09:59,295 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：rag_summarize
+2026-03-19 12:09:59,295 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{'query': '地毯环境扫地机器人使用技巧'}
+2026-03-19 12:10:25,983 - agent - INFO - middleware.py:24 - [tool monitor]工具rag_summarize调用成功
+2026-03-19 12:10:25,984 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有13条消息。
+2026-03-19 12:10:25,985 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | 在地毯环境中使用扫地机器人时，应选择具备强劲吸力和自动增压功能的机型，确保有效清除地毯深层灰尘；定期清理滚刷和滤网，防止毛发缠绕影响性能；设置虚拟墙或禁区，避免机器人反复在厚重地毯区域打滑或卡住；部分高端机型支持地毯识别并自动提升吸力，可优先考虑。
+2026-03-19 12:29:48,151 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 12:44:15,755 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 12:58:00,043 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 12:58:00,045 - agent - INFO - vector_store.py:264 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/选购指南.txt内容已经存在知识库内，跳过
+2026-03-19 12:58:00,046 - agent - INFO - vector_store.py:264 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/扫地机器人100问2.txt内容已经存在知识库内，跳过
+2026-03-19 12:58:00,047 - agent - INFO - vector_store.py:264 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/故障排除.txt内容已经存在知识库内，跳过
+2026-03-19 12:58:00,047 - agent - INFO - vector_store.py:264 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/扫拖一体机器人100问.txt内容已经存在知识库内，跳过
+2026-03-19 12:58:00,048 - agent - INFO - vector_store.py:264 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/维护保养.txt内容已经存在知识库内，跳过
+2026-03-19 12:58:00,049 - agent - INFO - vector_store.py:264 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/扫地机器人100问.pdf内容已经存在知识库内，跳过
+2026-03-19 13:01:40,113 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 13:08:44,941 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 13:11:31,249 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 13:11:31,277 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有1条消息。
+2026-03-19 13:11:31,277 - agent - DEBUG - middleware.py:42 - [log_before_model]HumanMessage | 给我生成我的使用报告
+2026-03-19 13:11:33,106 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：get_user_id
+2026-03-19 13:11:33,106 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{}
+2026-03-19 13:11:33,107 - agent - INFO - middleware.py:24 - [tool monitor]工具get_user_id调用成功
+2026-03-19 13:11:33,108 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有3条消息。
+2026-03-19 13:11:33,109 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | 1001
+2026-03-19 13:11:34,227 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：get_current_month
+2026-03-19 13:11:34,227 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{}
+2026-03-19 13:11:34,228 - agent - INFO - middleware.py:24 - [tool monitor]工具get_current_month调用成功
+2026-03-19 13:11:34,229 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有5条消息。
+2026-03-19 13:11:34,229 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | 2025-01
+2026-03-19 13:11:37,559 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：fill_context_for_report
+2026-03-19 13:11:37,559 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{}
+2026-03-19 13:11:37,560 - agent - INFO - middleware.py:24 - [tool monitor]工具fill_context_for_report调用成功
+2026-03-19 13:11:37,560 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有7条消息。
+2026-03-19 13:11:37,560 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | fill_context_for_report已调用
+2026-03-19 13:11:42,602 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：fetch_external_data
+2026-03-19 13:11:42,602 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{'user_id': '1001', 'month': '2025-01'}
+2026-03-19 13:11:42,604 - agent - INFO - middleware.py:24 - [tool monitor]工具fetch_external_data调用成功
+2026-03-19 13:11:42,605 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有9条消息。
+2026-03-19 13:11:42,605 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | {"特征": "65㎡公寓 | 单身 | 木地板", "效率": "覆盖率:85%\\n日均清扫:45㎡\\n漏扫区域:沙发底部（高度不足）", "耗材": "主刷寿命:剩余60天\\nHEPA滤网:剩余40%", "对比": "优于65%同面积用户（清洁频率更高）"}
+2026-03-19 13:11:47,325 - agent - INFO - middleware.py:19 - [tool monitor]执行工具：rag_summarize
+2026-03-19 13:11:47,325 - agent - INFO - middleware.py:20 - [tool monitor]传入参数：{'query': '扫地机器人主刷和HEPA滤网维护保养'}
+2026-03-19 13:12:15,023 - agent - INFO - middleware.py:24 - [tool monitor]工具rag_summarize调用成功
+2026-03-19 13:12:15,024 - agent - INFO - middleware.py:40 - [log_before_model]即将调用模型，带有11条消息。
+2026-03-19 13:12:15,024 - agent - DEBUG - middleware.py:42 - [log_before_model]ToolMessage | 主刷应定期清理缠绕的毛发和杂物，建议每月检查一次；HEPA滤网需每2-3个月清洁或更换，若支持水洗则晾干后装回，不可暴晒或烘干。
+2026-03-19 13:18:26,216 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 13:19:53,303 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 13:22:15,613 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 21:34:20,714 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 21:39:03,706 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 21:52:17,709 - agent - WARNING - vector_store.py:148 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 22:02:43,480 - agent - WARNING - vector_store.py:171 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 22:12:20,559 - agent - WARNING - vector_store.py:171 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 22:37:05,428 - agent - WARNING - vector_store.py:189 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file
+2026-03-19 22:38:01,570 - agent - WARNING - vector_store.py:189 - Reranker初始化失败: Can't load the configuration of 'BAAI/bge-reranker-base'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'BAAI/bge-reranker-base' is the correct path to a directory containing a config.json file

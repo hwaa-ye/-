@@ -1,0 +1,8 @@
+2026-03-26 16:30:40,800 - agent - INFO - vector_store.py:342 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/故障排查.txt 内容加载成功
+2026-03-26 16:30:40,818 - agent - INFO - vector_store.py:342 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/飞行操作指南.txt 内容加载成功
+2026-03-26 16:30:40,836 - agent - INFO - vector_store.py:342 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/航拍技巧.txt 内容加载成功
+2026-03-26 16:30:40,856 - agent - INFO - vector_store.py:342 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/禁飞与法规要点.txt 内容加载成功
+2026-03-26 16:36:42,165 - agent - INFO - vector_store.py:330 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/故障排查.txt内容已经存在知识库内，跳过
+2026-03-26 16:36:42,165 - agent - INFO - vector_store.py:330 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/飞行操作指南.txt内容已经存在知识库内，跳过
+2026-03-26 16:36:42,166 - agent - INFO - vector_store.py:330 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/航拍技巧.txt内容已经存在知识库内，跳过
+2026-03-26 16:36:42,166 - agent - INFO - vector_store.py:330 - [加载知识库]/Users/yeouhan/Downloads/AI大模型RAG与智能体开发_Agent项目/data/禁飞与法规要点.txt内容已经存在知识库内，跳过
