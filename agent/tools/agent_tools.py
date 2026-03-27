@@ -5,6 +5,7 @@ from rag.rag_service import RagSummarizeService
 import random
 from utils.config_handler import agent_conf
 from utils.path_tool import get_abs_path
+from agent.tools.mcp_stdio_client import create_drone_tools_client
 
 rag = RagSummarizeService()
 
@@ -13,6 +14,14 @@ month_arr = ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06",
              "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", ]
 
 external_data = {}
+_mcp_client = None
+
+
+def _get_mcp_client():
+    global _mcp_client
+    if _mcp_client is None:
+        _mcp_client = create_drone_tools_client()
+    return _mcp_client
 
 
 @tool(description="从向量存储中检索参考资料")
@@ -26,7 +35,29 @@ def rag_summarize(query: str) -> str:
 
 @tool(description="获取指定城市的天气，以消息字符串的形式返回")
 def get_weather(city: str) -> str:
-    return f"城市{city}天气为晴天，气温26摄氏度，空气湿度50%，南风1级，AQI21，最近6小时降雨概率极低"
+    try:
+        return _get_mcp_client().call_tool("weather_get", {"city": city})
+    except Exception as e:
+        logger.warning(f"[get_weather][mcp] failed: {e}")
+        return f"城市{city}天气为晴天，气温26摄氏度，空气湿度50%，南风1级，AQI21，最近6小时降雨概率极低"
+
+
+@tool(description="分析飞行日志文本，返回可能原因与建议（MCP 工具）")
+def analyze_flight_log(log_text: str) -> str:
+    try:
+        return _get_mcp_client().call_tool("flight_log_analyze", {"log_text": log_text})
+    except Exception as e:
+        logger.warning(f"[analyze_flight_log][mcp] failed: {e}")
+        return "飞行日志分析服务不可用，请稍后再试。"
+
+
+@tool(description="检查地点的禁飞/限飞风险并给出提示（MCP 工具）")
+def check_no_fly_zone(location: str) -> str:
+    try:
+        return _get_mcp_client().call_tool("no_fly_zone_check", {"location": location})
+    except Exception as e:
+        logger.warning(f"[check_no_fly_zone][mcp] failed: {e}")
+        return "禁飞/限飞查询服务不可用，请稍后再试。"
 
 
 @tool(description="获取用户所在城市的名称，以纯字符串形式返回")

@@ -13,10 +13,16 @@ cp .env.example .env
 - `DASHSCOPE_API_KEY`：DashScope/Qwen API Key
 - `APP_PASSWORD`：可选，Streamlit 访问口令（不填则不启用）
 
-2. 启动 Web UI
+2. 安装依赖
 
 ```bash
-.venv/bin/streamlit run app.py
+.venv/bin/python -m pip install -U streamlit
+```
+
+3. 启动 Web UI
+
+```bash
+.venv/bin/python -m streamlit run app.py
 ```
 
 ## 评测
@@ -46,6 +52,25 @@ cp .env.example .env
 ```bash
 pip install "sentence-transformers>=2.6.0" "transformers>=4.40" "torch>=2.1" "huggingface-hub"
 ```
+
+## MCP（工具扩展）
+
+项目内置一个最小可跑的 MCP stdio 工具服务端，Agent 通过 MCP Client 调用外部工具能力，实现“RAG 查知识 + MCP 连工具 + ReAct 决策编排”的结构化扩展。
+
+- MCP Server：`agent/tools/mcp_drone_server.py`
+- MCP Client：`agent/tools/mcp_stdio_client.py`
+
+当前提供的 MCP 工具：
+
+- `weather_get`：查询指定城市天气（离线 mock 数据）
+- `flight_log_analyze`：飞行日志分析（离线规则）
+- `no_fly_zone_check`：禁飞/限飞风险提示（离线规则）
+
+你可以在 Web UI 中直接提问触发工具调用，例如：
+
+- “查询杭州今天适合起飞吗？风大不大？”
+- “我有一段飞行日志：GPS signal weak, low battery，帮我分析原因并给建议”
+- “我想在机场附近航拍，是否存在禁飞风险？”
 
 ## 运行说明
 
